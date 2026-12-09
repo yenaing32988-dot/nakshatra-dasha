@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: dasha-machines
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0

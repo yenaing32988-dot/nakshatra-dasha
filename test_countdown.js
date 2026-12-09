@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict');
+function duration41(ms){if(!Number.isFinite(ms))return '—';let n=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(n/86400),h=Math.floor(n%86400/3600),m=Math.floor(n%3600/60),s=n%60;return (d?d+' ရက် ':'')+[h,m,s].map(x=>String(x).padStart(2,'0')).join(':')}
+const cases=[[0,'00:00:00'],[-1,'00:00:00'],[1,'00:00:01'],[1000,'00:00:01'],[1001,'00:00:02'],[60000,'00:01:00'],[3600000,'01:00:00'],[86400000,'1 ရက် 00:00:00'],[90061000,'1 ရက် 01:01:01'],[NaN,'—'],[Infinity,'—'],[-Infinity,'—']];for(const [v,e] of cases)assert.equal(duration41(v),e);console.log(cases.length+' passed');
